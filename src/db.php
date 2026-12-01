@@ -13,6 +13,6 @@
     try {
         $pdo = new PDO($dsn, $utente, $password, $opzioni);
     } catch (PDOException $e) {
-        die("Errore di connessione: " . htmlspecialchars($e->getMessage()));
+        die("Errore di connessione: " . htmlspecialchars($e->getMessage())); // blocca subito il codice e stampa il messaggio di errore
     }
-?>
+?>      

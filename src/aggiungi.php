@@ -1,18 +1,18 @@
 <?php
-session_start();
+session_start(); // controlla se è presente un cookie di sessione, se c'è riapre quella sessione, altrimenti ne crea una nuova
 
 //richiedo una volta il file db.php che si trova su questa directory (__DIR__) cosi lo eseguo e creo l'oggetto di connessione $pdo 
 //poi lo includo in questo file per poter usare la connessione al database
 //require_once serve perche se il comando non va a buon fine PHP gestisce l'errore come specificato nel file db.php
 require_once __DIR__ . '/db.php'; 
 
-if (!isset($_SESSION['utente'])) {
-    header('Location: login.php');
+if (!isset($_SESSION['utente'])) { // cotrollo esistenza della variabile di utente per capire se l'utente è loggato
+    header('Location: login.php'); // reindirizzo al login
     exit;
 }
 
 $autore = $_SESSION['utente'];
-$messaggio = ''; //variabile ora vuota ma che uso poi per salvare messaggi di errore
+$messaggio = ''; //variabile ora vuota ma che uso poi per salvare messaggi di errore o successo
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // questo metodo riporta il tipo di richiesta HTTP fatta dal browser
                                             // In questo caso controlla se è POST ovvero se l'utente ha inviato il form per salvare la ricetta

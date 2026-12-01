@@ -1,23 +1,27 @@
 <?php
-session_start();
+session_start(); // controlla se è presente un cookie di sessione, se c'è riapre quella sessione, altrimenti ne crea una nuova
+//richiedo una volta il file db.php che si trova su questa directory (__DIR__) cosi lo eseguo e creo l'oggetto di connessione $pdo 
+//poi lo includo in questo file per poter usare la connessione al database
+//require_once serve perche se il comando non va a buon fine PHP gestisce l'errore come specificato nel file db.php
 require_once __DIR__ . '/db.php';
 
-if (isset($_SESSION['utente'])) {
-    header('Location: index.php');
+if (isset($_SESSION['utente'])) { // cotrollo esistenza della variabile di utente per capire se l'utente è loggato
+    header('Location: index.php'); // reindirizzo al login
     exit;
 }
 
 $messaggio = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nome = trim($_POST['Nome_Utente'] ?? '');
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { // questo metodo riporta il tipo di richiesta HTTP fatta dal browser
+                                            // in questo caso controlla se è POST ovvero se l'utente ha inviato il form per registrarsi
+    $nome = trim($_POST['Nome_Utente'] ?? ''); // legge il valore del campo Nome_Utente, con ?? '' se non esiste, e con trim() rimuove spazi iniziali e finali
     $password = trim($_POST['Password'] ?? '');
 
     if ($nome === '' || $password === '') {
         $messaggio = 'Compila nome utente e password.';
     } else {
-        $sql = "SELECT nome_utente FROM UTENTE WHERE nome_utente = '$nome'";
-        $stmt = $pdo->query($sql);
+        $sql = "SELECT nome_utente FROM UTENTE WHERE nome_utente = '$nome'"; // query SQL per controllare se esiste già un utente con lo stesso nome
+        $stmt = $pdo->query($sql); 
         $utente = $stmt->fetch();
 
         if ($utente !== false) {

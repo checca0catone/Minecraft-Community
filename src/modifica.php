@@ -1,13 +1,16 @@
 <?php
-session_start();
-require_once __DIR__ . '/db.php';
+session_start(); // controlla se è presente un cookie di sessione, se c'è riapre quella sessione, altrimenti ne crea una nuova
+//richiedo una volta il file db.php che si trova su questa directory (__DIR__) cosi lo eseguo e creo l'oggetto di connessione $pdo 
+//poi lo includo in questo file per poter usare la connessione al database
+//require_once serve perche se il comando non va a buon fine PHP gestisce l'errore come specificato nel file db.php
+require_once __DIR__ . '/db.php'; 
 
-if (!isset($_SESSION['utente'])) {
-    header('Location: login.php');
+if (!isset($_SESSION['utente'])) { // cotrollo esistenza della variabile di utente per capire se l'utente è loggato
+    header('Location: login.php'); // reindirizzo al login
     exit;
 }
 
-$utenteCorrente = $_SESSION['utente'];
+$utenteCorrente = $_SESSION['utente']; 
 $idRaw = $_GET['id'] ?? ''; // legge il parametro ID arrivato nell'URL, se non esiste assegna una strina vuota tramite operatore ?? e ''
 $id = filter_var($idRaw, FILTER_VALIDATE_INT); // controlla se il valore di idRaw è un intero valido
 
@@ -67,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // questo metodo riporta il tipo di
         <p style="color: green;"><?= $messaggio ?></p>
     <?php endif; ?>
 
-    <form action="modifica.php?id=<?= urlencode((string) $id) ?>" method="post">
+    <form action="modifica.php?id=<?= urlencode((string) $id) ?>" method="post"> // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         <p>
             <label for="nome">Nome:</label><br>
             <input type="text" id="nome" name="Nome" value="<?= htmlspecialchars($RICETTA['Nome']) ?>" required>

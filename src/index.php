@@ -1,5 +1,5 @@
 <?php
-session_start();
+session_start(); // controlla se è presente un cookie di sessione, se c'è riapre quella sessione, altrimenti ne crea una nuova
 //richiedo una volta il file db.php che si trova su questa directory (__DIR__) cosi lo eseguo e creo l'oggetto di connessione $pdo 
 //poi lo includo in questo file per poter usare la connessione al database
 //require_once serve perche se il comando non va a buon fine PHP gestisce l'errore come specificato nel file db.php
@@ -48,7 +48,7 @@ $RICETTE = $stmt->fetchAll(); //uso metodo fetchAll() per ottenere tutte le righ
                             <?php if (isset($_SESSION['utente'])): ?>
                                 <td>
                                     <?php if ($_SESSION['utente'] === $RICETTA['Autore']): ?>
-                                        <a href="modifica.php?id=<?= urlencode((string) $RICETTA['Id']) ?>">Modifica</a>
+                                        <a href="modifica.php?id=<?= urlencode((string) $RICETTA['Id']) ?>">Modifica</a> <!-- casting, rendo sicuro per un url con urlencode e passo l'id come parametro -->
                                         <a href="elimina.php?id=<?= urlencode((string) $RICETTA['Id']) ?>">Elimina</a>
                                     <?php endif; ?>
                                 </td>

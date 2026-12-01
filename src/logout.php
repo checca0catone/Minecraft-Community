@@ -1,22 +1,18 @@
 <?php
-session_start();
+session_start(); // controlla se è presente un cookie di sessione, se c'è riapre quella sessione, altrimenti ne crea una nuova
 
-$_SESSION = [];
+$_SESSION = []; // riassegna all'array di sessione contentente dati utente un array vuoto cosi da eliminare i dati della sessione
 
-if (ini_get('session.use_cookies')) {
-    $params = session_get_cookie_params();
-    setcookie(
-        session_name(),
-        '',
-        time() - 42000,
-        $params['path'],
-        $params['domain'],
-        $params['secure'],
-        $params['httponly']
-    );
-}
+$params = session_get_cookie_params(); // restituisce un array con i parametri del cookie di sessione 
+setcookie( 
+    session_name(), // identifico il cookie di sessione tramite il nome e poi sotto percorso e dominio della sessione
+    '', // imposto il valore del cookie a stringa vuota cosi lo svuoto
+    time() - 42000, // imposto il tempo di scadenza del cookie a un tempo passato cosi da farlo scadere
+    $params['path'],
+    $params['domain']
+);
 
-session_destroy();
+session_destroy(); // elimino la sessione
 
-header('Location: index.php');
-exit;
+header('Location: index.php'); //reindirizzamento
+exit; //termino esecuzione
