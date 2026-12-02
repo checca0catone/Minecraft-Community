@@ -6,7 +6,7 @@ session_start(); // controlla se è presente un cookie di sessione, se c'è riap
 require_once __DIR__ . '/db.php';
 
 if (isset($_SESSION['utente'])) { // cotrollo esistenza della variabile di utente per capire se l'utente è loggato
-    header('Location: index.php'); // reindirizzo al login
+    header('Location: index.php'); // reindirizzo
     exit;
 }
 
@@ -21,19 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // questo metodo riporta il tipo di
         $messaggio = 'Compila nome utente e password.';
     } else {
         $sql = "SELECT nome_utente FROM UTENTE WHERE nome_utente = '$nome'"; // query SQL per controllare se esiste già un utente con lo stesso nome
-        $stmt = $pdo->query($sql); 
-        $utente = $stmt->fetch();
-
+        $stmt = $pdo->query($sql); // esegue la query e ritorna oggetto PDOStatement
+        $utente = $stmt->fetch(); // prende la prima riga del risultato della query 
         if ($utente !== false) {
             $messaggio = 'Questo nome utente è già in uso.';
         } else {
-            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $hash = password_hash($password, PASSWORD_DEFAULT);  // genera l'hash della password usando l'algoritmo di default
 
-            $sql = "INSERT INTO UTENTE (nome_utente, password_hash) VALUES ('$nome', '$hash')";
-            $pdo->query($sql);
+            $sql = "INSERT INTO UTENTE (nome_utente, password_hash) VALUES ('$nome', '$hash')"; // query SQL per inserire il nuovo utente
 
             $messaggio = 'Registrazione completata con successo. Reindirizzamento in corso...';
-            header('Refresh: 2; url=index.php');
+            header('Refresh: 2; url=index.php'); // aspetta 2 secondi poi reinderizzo l'utente
         }
     }
 }

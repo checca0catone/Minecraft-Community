@@ -21,7 +21,7 @@ if ($id === false || $id <= 0) { // controlla se id non valido ( = false) oppure
 
 $sqlSelect = "SELECT Autore FROM RICETTE WHERE Id = " . $id;
 $stmtSelect = $pdo->query($sqlSelect); // esegue la query e salva l'oggetto PDOStatement di ritorno nella variabile $stmtSelect
-$ricetta = $stmtSelect->fetch(); // prendo la prima riga del risultato della query e la trasformo da PDOStatement a stringa
+$ricetta = $stmtSelect->fetch(); // prendo la prima riga del risultato della query
 
 if ($ricetta === false) { // se la query non ritorna righe, fetch() ritorna false, quindi controllo se esistono ricette con quel ID
     header('Location: index.php');
