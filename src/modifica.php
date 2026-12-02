@@ -30,7 +30,7 @@ if ($RICETTA === false) {
     exit;
 }
 
-if ($_SESSION['utente'] !== $ricetta['Autore'] && $_SESSION['utente'] !== 'Admin') {
+if ($_SESSION['utente'] !== $RICETTA['Autore'] && $_SESSION['utente'] !== 'Admin') {
     header('Location: index.php');
     exit;
 }

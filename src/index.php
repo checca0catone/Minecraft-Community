@@ -25,7 +25,7 @@ $RICETTE = $stmt->fetchAll(); //uso metodo fetchAll() per ottenere tutte le righ
                 <tr> <!-- definisce la riga -->
                     <?php
                         if(isset($_SESSION['utente']) && $_SESSION['utente'] === 'Admin') { //controllo se l'utente è loggato e se è l'admin
-                            echo '<th>ID</th>'; //se loggato e admin aggiungo la colonna ID
+                            echo '<th>ID</th>'; //se loggato e admin aggiungo la colonna id
                         }
                     ?>                    
                     <th>Nome</th>
@@ -44,7 +44,7 @@ $RICETTE = $stmt->fetchAll(); //uso metodo fetchAll() per ottenere tutte le righ
             <tbody> <!-- indica il corpo della tabella dove andranno inserite le righe generate dinamicamente -->
                 <?php foreach ($RICETTE as $RICETTA): ?> <!-- Prendo una $RICETTA alla volta da $RICETTE -->
                         <tr>
-                            <?php if (isset($_SESSION['utente']) && $_SESSION['utente'] === 'Admin'): ?>
+                            <?php if (isset($_SESSION['utente']) && $_SESSION['utente'] === 'Admin'): // controllo se l'utente è loggato e se è l'admin ?>
                                 <td><?= htmlspecialchars($RICETTA['Id']) ?></td> <!-- trasforma il valore della colonna 'Id' in una stringa sicura per l'HTML e lo stampa nella cella se l'utente è l'admin -->
                             <?php endif; ?>
                             <td><?= htmlspecialchars($RICETTA['Nome']) ?></td>
