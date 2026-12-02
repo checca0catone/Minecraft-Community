@@ -23,7 +23,11 @@ $RICETTE = $stmt->fetchAll(); //uso metodo fetchAll() per ottenere tutte le righ
         <table border="1" cellpadding="8"> <!-- crea una tabella con bordo di 1px e padding di 8px per le celle !!!POI DA SOSTITUIRE CON CSS A PARTE -->
             <thead>
                 <tr> <!-- definisce la riga -->
-                    <th>ID</th> <!-- definisce le singole celle mette il testo centrato e in grassetto -->
+                    <?php
+                        if(isset($_SESSION['utente']) && $_SESSION['utente'] === 'Admin') { //controllo se l'utente è loggato e se è l'admin
+                            echo '<th>ID</th>'; //se loggato e admin aggiungo la colonna ID
+                        }
+                    ?>                    
                     <th>Nome</th>
                     <th>Ingredienti</th>
                     <th>Disposizione</th>
@@ -40,15 +44,17 @@ $RICETTE = $stmt->fetchAll(); //uso metodo fetchAll() per ottenere tutte le righ
             <tbody> <!-- indica il corpo della tabella dove andranno inserite le righe generate dinamicamente -->
                 <?php foreach ($RICETTE as $RICETTA): ?> <!-- Prendo una $RICETTA alla volta da $RICETTE -->
                         <tr>
-                            <td><?= htmlspecialchars($RICETTA['Id']) ?></td> <!-- trasforma il valore della colonna 'Id' in una stringa sicura per l'HTML e lo stampa nella cella -->
+                            <?php if (isset($_SESSION['utente']) && $_SESSION['utente'] === 'Admin'): ?>
+                                <td><?= htmlspecialchars($RICETTA['Id']) ?></td> <!-- trasforma il valore della colonna 'Id' in una stringa sicura per l'HTML e lo stampa nella cella se l'utente è l'admin -->
+                            <?php endif; ?>
                             <td><?= htmlspecialchars($RICETTA['Nome']) ?></td>
                             <td><?= nl2br(htmlspecialchars($RICETTA['Ingredienti'])) ?></td> <!-- nl2br() prende i caratteri di nuova riga e li trasforma in tag <br> per mantenere la giusta formattazione -->
                             <td><?= nl2br(htmlspecialchars($RICETTA['Disposizione'])) ?></td>
                             <td><?= htmlspecialchars($RICETTA['Autore']) ?></td>
                             <?php if (isset($_SESSION['utente'])): ?>
                                 <td>
-                                    <?php if ($_SESSION['utente'] === $RICETTA['Autore']): ?>
-                                        <a href="modifica.php?id=<?= urlencode((string) $RICETTA['Id']) ?>">Modifica</a> <!-- casting, rendo sicuro per un url con urlencode e passo l'id come parametro -->
+                                    <?php if ($_SESSION['utente'] === $RICETTA['Autore'] || $_SESSION['utente'] === 'Admin'): ?>
+                                        <a href="modifica.php?id=<?= urlencode((string) $RICETTA['Id']) ?>">Modifica</a>
                                         <a href="elimina.php?id=<?= urlencode((string) $RICETTA['Id']) ?>">Elimina</a>
                                     <?php endif; ?>
                                 </td>

@@ -30,8 +30,9 @@ if ($RICETTA === false) {
     exit;
 }
 
-if ($RICETTA['Autore'] !== $utenteCorrente) {
-    die('Non hai i permessi per modificare questa ricetta.');
+if ($_SESSION['utente'] !== $ricetta['Autore'] && $_SESSION['utente'] !== 'Admin') {
+    header('Location: index.php');
+    exit;
 }
 
 $messaggio = '';
@@ -70,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // questo metodo riporta il tipo di
         <p style="color: green;"><?= $messaggio ?></p>
     <?php endif; ?>
 
-    <form action="modifica.php?id=<?= urlencode((string) $id) ?>" method="post"> // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    <form action="modifica.php?id=<?= urlencode((string) $id) ?>" method="post"> <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
         <p>
             <label for="nome">Nome:</label><br>
             <input type="text" id="nome" name="Nome" value="<?= htmlspecialchars($RICETTA['Nome']) ?>" required>

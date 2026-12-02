@@ -28,8 +28,9 @@ if ($ricetta === false) { // se la query non ritorna righe, fetch() ritorna fals
     exit;
 }
 
-if ($ricetta['Autore'] !== $utenteCorrente) {
-    die('Non hai i permessi per eliminare questa ricetta.');
+if ($_SESSION['utente'] !== $ricetta['Autore'] && $_SESSION['utente'] !== 'Admin') {
+    header('Location: index.php');
+    exit;
 }
 
 $sql = "DELETE FROM RICETTE WHERE Id = " . $id . " AND Autore = '$utenteCorrente'"; // query sql per eliminare la ricetta

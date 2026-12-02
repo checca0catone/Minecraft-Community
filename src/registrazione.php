@@ -29,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // questo metodo riporta il tipo di
             $hash = password_hash($password, PASSWORD_DEFAULT);  // genera l'hash della password usando l'algoritmo di default
 
             $sql = "INSERT INTO UTENTE (nome_utente, password_hash) VALUES ('$nome', '$hash')"; // query SQL per inserire il nuovo utente
+            $pdo->query($sql); // esegue la query 
 
             $messaggio = 'Registrazione completata con successo. Reindirizzamento in corso...';
             header('Refresh: 2; url=index.php'); // aspetta 2 secondi poi reinderizzo l'utente
